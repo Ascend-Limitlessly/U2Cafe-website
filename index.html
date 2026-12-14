@@ -1,0 +1,513 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>U2 Cafe</title>
+<meta name="claude:search" content="A cinematic scrollytelling website for U2 Cafe, a specialty coffee café. Scrolling pours an espresso shot, walks through bean-to-cup chapters and brewing steps, then shows a drawn-to-scale drink menu, café gallery, signature drinks and a table reservation form. Dark espresso tones with copper accents, like a premium coffee brand landing page.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="U2 Cafe: specialty coffee in Chennai, hand-pulled espresso, slow pours and a table waiting for you.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..800&family=Manrope:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="preload" as="image" href="assets/hero-poster.webp">
+<link rel="stylesheet" href="css/styles.css">
+<meta property="og:type" content="website">
+<meta property="og:title" content="U2 Cafe — Specialty Coffee in Chennai">
+<meta property="og:description" content="Hand-pulled espresso, slow pours and a table for two.">
+<meta property="og:image" content="assets/pour-over.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0F0B09">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230F0B09'/%3E%3Ctext x='8' y='44' font-family='Georgia,serif' font-size='34' font-weight='700' fill='%23F3EAD9'%3EU2%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CafeOrCoffeeShop","name":"U2 Cafe","servesCuisine":"Coffee","priceRange":"₹₹","address":{"@type":"PostalAddress","streetAddress":"[REPLACE]","addressLocality":"Chennai","addressRegion":"Tamil Nadu","addressCountry":"IN"},"telephone":"+91-XXXXXXXXXX","openingHours":["Mo-Fr 08:00-22:00","Sa-Su 09:00-23:00"]}</script>
+</head>
+<body>
+<!-- ============ PRELOADER ============ -->
+<div class="preloader" id="preloader" aria-hidden="true">
+  <div class="preloader__mark">
+    <svg viewBox="0 0 120 80" class="logo-svg" aria-hidden="true"><use href="#u2-mark"/></svg>
+  </div>
+  <div class="preloader__bar"><span id="preloaderFill"></span></div>
+  <div class="preloader__count mono"><span id="preloaderNum">0</span>%</div>
+</div>
+
+<!-- SVG sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="u2-mark" viewBox="0 0 120 80">
+      <text x="4" y="58" font-family="Fraunces, Georgia, serif" font-size="62" font-weight="600" fill="currentColor" letter-spacing="-2">U2</text>
+      <path d="M92 16c-5-6 5-9 0-15M100 18c-4-5 4-8 0-13" fill="none" stroke="#C07A3E" stroke-width="2.4" stroke-linecap="round"/>
+      <text x="8" y="76" font-family="Manrope, sans-serif" font-size="10" font-weight="700" fill="currentColor" letter-spacing="9">CAFE</text>
+    </symbol>
+    <symbol id="bean" viewBox="0 0 40 56">
+      <ellipse cx="20" cy="28" rx="17" ry="25" fill="currentColor"/>
+      <path d="M20 4c-8 10 8 20 0 28s8 18 0 21" fill="none" stroke="#0F0B09" stroke-opacity=".55" stroke-width="3" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="star" viewBox="0 0 20 20"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6L10 15l-5.4 3 1.2-6L1.3 7.8l6.1-.7z" fill="currentColor"/></symbol>
+  </defs>
+</svg>
+
+<div class="cursor" aria-hidden="true"><span class="cursor__dot"></span><span class="cursor__ring"><em class="cursor__label"></em></span></div>
+<div class="grain" aria-hidden="true"></div>
+
+<!-- ============ NAV ============ -->
+<header class="nav" id="nav">
+  <div class="nav__inner">
+    <a href="#top" class="nav__logo" aria-label="U2 Cafe home">
+      <svg viewBox="0 0 120 80" class="logo-svg"><use href="#u2-mark"/></svg>
+    </a>
+    <nav class="nav__links" aria-label="Primary">
+      <a href="#journey">Our Story</a>
+      <a href="#brew">The Craft</a>
+      <a href="#menu">Menu</a>
+      <a href="#space">The Space</a>
+      <a href="#visit">Visit</a>
+    </nav>
+    <div class="nav__actions">
+      <button class="nav__order" id="orderBtn" aria-label="Your order"><span>Order</span><b id="orderCount">0</b></button>
+      <a href="#visit" class="btn btn--copper btn--sm magnetic">Reserve</a>
+      <button class="nav__burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+<div class="mobile-menu" id="mobileMenu" hidden>
+  <a href="#journey">Our Story</a><a href="#brew">The Craft</a><a href="#menu">Menu</a><a href="#space">The Space</a><a href="#visit">Visit &amp; Reserve</a>
+</div>
+
+<main id="top">
+
+<!-- ============ 1 · HERO (pinned video scrub) ============ -->
+<section class="hero" id="hero" aria-label="Welcome">
+  <div class="hero__stage">
+    <video class="hero__video" id="heroVideo" muted playsinline preload="auto" poster="assets/hero-poster.webp" aria-hidden="true"></video>
+    <!-- src is set by js/main.js: scroll-scrub file on desktop, light loop on mobile -->
+
+    <div class="hero__shade"></div>
+    <div class="hero__beans" id="beans" aria-hidden="true"></div>
+
+    <div class="hero__content wrap">
+      <p class="eyebrow">Specialty Coffee · Chennai</p>
+      <h1 class="hero__title display">
+        <span class="line"><span>Slow down.</span></span>
+        <span class="line"><span>This one’s <em>for you.</em></span></span>
+      </h1>
+      <p class="hero__sub">Specialty coffee, crafted by hand in every cup and served at our table for two.</p>
+      <div class="hero__ctas">
+        <a href="#menu" class="btn btn--copper magnetic">Explore the Menu</a>
+        <a href="#visit" class="btn btn--ghost magnetic">Reserve a Table</a>
+      </div>
+    </div>
+
+    <div class="hero__readout mono" aria-hidden="true">
+      <div><small>Extraction</small><b id="xTime">00.0</b><i>s</i></div>
+      <div><small>Yield</small><b id="xYield">00</b><i>ml</i></div>
+      <div><small>Pressure</small><b>9</b><i>bar</i></div>
+    </div>
+
+    <div class="hero__cue" aria-hidden="true"><span class="mono">Scroll to pour</span><i></i></div>
+  </div>
+</section>
+
+<!-- ============ 2 · FROM BEAN TO YOUR CUP (horizontal) ============ -->
+<section class="journey" id="journey" aria-labelledby="journeyTitle">
+  <div class="journey__pin">
+    <div class="journey__head wrap">
+      <p class="eyebrow">Our Story</p>
+      <h2 class="display h2" id="journeyTitle"><span class="line"><span>From bean to your cup</span></span></h2>
+    </div>
+    <div class="journey__track" id="journeyTrack">
+
+      <article class="chapter chapter--origin">
+        <span class="chapter__num display" aria-hidden="true">01</span>
+        <div class="chapter__art">
+          <svg viewBox="0 0 400 400" class="art-cherries" aria-hidden="true">
+            <path d="M20 330 C120 260 220 250 380 120" stroke="#5A3A26" stroke-width="10" fill="none" stroke-linecap="round"/>
+            <path d="M150 268c-30-50-10-90 40-110-10 50-10 80-40 110z" fill="#4E6B57"/>
+            <path d="M260 205c10-60 50-80 100-70-30 40-50 60-100 70z" fill="#6E8B7A"/>
+            <path d="M90 300c-50-10-70-40-60-80 40 20 55 45 60 80z" fill="#4E6B57"/>
+            <g class="cherries">
+              <circle cx="200" cy="262" r="20" fill="#A3271F"/><circle cx="228" cy="250" r="18" fill="#C23A26"/>
+              <circle cx="214" cy="286" r="19" fill="#8E1F18"/><circle cx="300" cy="200" r="18" fill="#C23A26"/>
+              <circle cx="322" cy="218" r="16" fill="#D9792B"/><circle cx="120" cy="300" r="17" fill="#A3271F"/>
+              <circle cx="246" cy="276" r="15" fill="#7E9A3C"/>
+              <circle cx="194" cy="256" r="5" fill="#fff" opacity=".35"/><circle cx="295" cy="194" r="5" fill="#fff" opacity=".35"/>
+            </g>
+          </svg>
+        </div>
+        <div class="chapter__copy">
+          <p class="chapter__label mono">Chapter 01 · The Origin</p>
+          <h3 class="display h3">Grown at 1,400 metres</h3>
+          <p>Our beans start as red cherries on shaded estates in Chikmagalur and the Nilgiris, where cool nights slow the ripening and sweeten the fruit.</p>
+          <dl class="chapter__facts mono"><div><dt>Altitude</dt><dd>1,200–1,600 m</dd></div><div><dt>Varietal</dt><dd>SLN 795 · Catuai</dd></div></dl>
+        </div>
+      </article>
+
+      <article class="chapter chapter--harvest">
+        <span class="chapter__num display" aria-hidden="true">02</span>
+        <div class="chapter__art">
+          <svg viewBox="0 0 400 400" aria-hidden="true">
+            <ellipse cx="200" cy="300" rx="150" ry="34" fill="#2A1B13"/>
+            <g class="harvest-beans" id="harvestBeans"></g>
+            <path d="M58 300c10 70 60 86 142 86s132-16 142-86" fill="#5A3A26"/>
+            <path d="M70 318h260M80 346h240" stroke="#3E2719" stroke-width="5"/>
+          </svg>
+        </div>
+        <div class="chapter__copy">
+          <p class="chapter__label mono">Chapter 02 · The Harvest</p>
+          <h3 class="display h3">Picked by hand, one by one</h3>
+          <p>Only ripe cherries make the basket. They are sorted, pulped and sun-dried on raised beds for 18 days until the beans are ready to travel.</p>
+          <dl class="chapter__facts mono"><div><dt>Process</dt><dd>Washed &amp; natural</dd></div><div><dt>Drying</dt><dd>18 days</dd></div></dl>
+        </div>
+      </article>
+
+      <article class="chapter chapter--roast">
+        <span class="chapter__num display" aria-hidden="true">03</span>
+        <div class="chapter__art">
+          <svg viewBox="0 0 400 400" aria-hidden="true">
+            <defs><radialGradient id="heat" cx="50%" cy="60%" r="50%"><stop offset="0" stop-color="#E3A857" stop-opacity=".55"/><stop offset="1" stop-color="#E3A857" stop-opacity="0"/></radialGradient></defs>
+            <circle cx="200" cy="210" r="180" fill="url(#heat)" class="roast-heat"/>
+            <g transform="translate(130 70) scale(3.5)"><use href="#bean" width="40" height="56" class="roast-bean" style="color:#7A8B4F"/></g>
+          </svg>
+          <ol class="roast-scale mono" id="roastScale" aria-label="Roast levels">
+            <li class="is-on">Green</li><li>Cinnamon</li><li>City</li><li>Full City</li><li>Vienna</li>
+          </ol>
+        </div>
+        <div class="chapter__copy">
+          <p class="chapter__label mono">Chapter 03 · The Roast</p>
+          <h3 class="display h3">Twelve minutes of fire</h3>
+          <p>We roast in small batches each week. Just past first crack, at Full City, the sugars caramelise and the cocoa and toasted-nut notes come through.</p>
+          <dl class="chapter__facts mono"><div><dt>Drop temp</dt><dd>218 °C</dd></div><div><dt>Batch</dt><dd>6 kg</dd></div></dl>
+        </div>
+      </article>
+
+      <article class="chapter chapter--pour">
+        <span class="chapter__num display" aria-hidden="true">04</span>
+        <div class="chapter__art chapter__art--photo">
+          <img src="assets/pour-over.webp" alt="A copper jug pouring dark coffee into a black cup, steam rising, beans scattered on the table" class="pour-img" loading="lazy" decoding="async" width="897" height="594">
+        </div>
+        <div class="chapter__copy">
+          <p class="chapter__label mono">Chapter 04 · The Pour</p>
+          <h3 class="display h3">Then it’s yours</h3>
+          <p>Ground to order and poured slowly over 3 minutes 30 seconds. Every step until now has been building to the moment you take the first sip.</p>
+          <dl class="chapter__facts mono"><div><dt>Ratio</dt><dd>1 : 16</dd></div><div><dt>Water</dt><dd>93 °C</dd></div></dl>
+        </div>
+      </article>
+    </div>
+    <div class="journey__progress wrap" aria-hidden="true">
+      <div class="journey__bar"><span id="journeyBar"></span></div>
+      <ol class="mono"><li>Origin</li><li>Harvest</li><li>Roast</li><li>Pour</li></ol>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3 · THE ART OF BREWING (sticky steps) ============ -->
+<section class="brew" id="brew" aria-labelledby="brewTitle">
+  <div class="wrap brew__head">
+    <p class="eyebrow">The Craft</p>
+    <h2 class="display h2" id="brewTitle"><span class="line"><span>The art of brewing</span></span></h2>
+  </div>
+  <div class="wrap brew__grid">
+    <div class="brew__steps">
+      <article class="step" data-step="0">
+        <p class="step__n mono">Step 1 / 5</p>
+        <h3 class="display h3">Grind</h3>
+        <p>Eighteen grams, ground fine as table salt just seconds before brewing. Ground coffee starts losing its aroma within minutes.</p>
+      </article>
+      <article class="step" data-step="1">
+        <p class="step__n mono">Step 2 / 5</p>
+        <h3 class="display h3">Tamp</h3>
+        <p>Fifteen kilograms of level pressure packs the puck evenly, so the water can’t find a shortcut through it.</p>
+      </article>
+      <article class="step" data-step="2">
+        <p class="step__n mono">Step 3 / 5</p>
+        <h3 class="display h3">Extract</h3>
+        <p>Nine bars, 93 °C, 28 seconds. Thirty-six millilitres of espresso with a crema the colour of dark honey.</p>
+      </article>
+      <article class="step" data-step="3">
+        <p class="step__n mono">Step 4 / 5</p>
+        <h3 class="display h3">Steam</h3>
+        <p>Milk is stretched to a glossy micro-foam and stopped at 60 °C, the point where it tastes sweetest.</p>
+      </article>
+      <article class="step" data-step="4">
+        <p class="step__n mono">Step 5 / 5</p>
+        <h3 class="display h3">Pour &amp; art</h3>
+        <p>A steady wrist, a close pour, then a quick pull through. A rosetta, finished by hand on every cup.</p>
+      </article>
+    </div>
+
+    <div class="brew__visual" aria-hidden="true">
+      <div class="brew__frame">
+        <div class="stage is-on" data-stage="0">
+          <svg viewBox="0 0 300 300">
+            <rect x="105" y="40" width="90" height="60" rx="10" fill="#3A2519"/>
+            <path d="M95 100h110l-15 90h-80z" fill="#5A3A26"/>
+            <rect x="120" y="190" width="60" height="18" rx="4" fill="#2A1B13"/>
+            <g id="grounds"></g>
+            <ellipse cx="150" cy="268" rx="62" ry="12" fill="#2A1B13"/>
+          </svg>
+        </div>
+        <div class="stage" data-stage="1">
+          <svg viewBox="0 0 300 300">
+            <g class="tamper"><rect x="138" y="40" width="24" height="70" rx="12" fill="#7A5236"/><rect x="104" y="110" width="92" height="22" rx="4" fill="#B9B3AA"/></g>
+            <path d="M92 150h116v40a10 10 0 0 1-10 10H102a10 10 0 0 1-10-10z" fill="#9E978D"/>
+            <rect x="98" y="150" width="104" height="22" fill="#3B2416" class="puck"/>
+            <rect x="200" y="164" width="80" height="16" rx="8" fill="#1B1411"/>
+            <text x="150" y="250" text-anchor="middle" class="svg-mono" fill="#E3A857">15 kg</text>
+          </svg>
+        </div>
+        <div class="stage stage--video" data-stage="2">
+          <video muted playsinline loop preload="none" data-src="assets/hero-espresso-loop.mp4" poster="assets/hero-poster.webp"></video>
+        </div>
+        <div class="stage" data-stage="3">
+          <svg viewBox="0 0 300 300">
+            <rect x="140" y="20" width="10" height="150" fill="#B9B3AA"/>
+            <path d="M95 120h110l-8 140H103z" fill="#C8C2B8"/>
+            <path d="M100 160h100l-5 96H105z" fill="#F3EAD9"/>
+            <g class="steam-puffs" fill="none" stroke="#F3EAD9" stroke-width="3" stroke-linecap="round" opacity=".6">
+              <path d="M110 100c-10-14 10-22 0-36"/><path d="M190 100c-10-14 10-22 0-36"/><path d="M160 90c-10-14 10-22 0-36"/>
+            </g>
+            <text x="150" y="290" text-anchor="middle" class="svg-mono" fill="#E3A857">60 °C</text>
+          </svg>
+        </div>
+        <div class="stage" data-stage="4">
+          <svg viewBox="0 0 300 300">
+            <ellipse cx="150" cy="160" rx="120" ry="118" fill="#F3EAD9"/>
+            <ellipse cx="150" cy="160" rx="104" ry="102" fill="#A86A36"/>
+            <path class="rosetta" d="M150 82 C120 92 120 104 150 108 C180 112 180 124 150 128 C116 132 116 146 150 150 C184 154 184 168 150 172 C112 176 112 192 150 196 C188 200 188 214 150 218 M150 70 L150 236" fill="none" stroke="#FAF3E6" stroke-width="9" stroke-linecap="round"/>
+          </svg>
+        </div>
+      </div>
+      <div class="brew__stats mono">
+        <div><small>Time</small><b id="sTime">0</b><i>s</i></div>
+        <div><small>Dose</small><b id="sDose">0</b><i>g</i></div>
+        <div><small>Temp</small><b id="sTemp">0</b><i>°C</i></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 4 · MENU (light) ============ -->
+<section class="menu light" id="menu" aria-labelledby="menuTitle">
+  <div class="menu__band" aria-hidden="true">
+    <img src="assets/menu-banner.webp" alt="" class="menu__bandimg" loading="lazy" decoding="async" width="1061" height="594">
+  </div>
+  <div class="wrap">
+    <div class="menu__head">
+      <div>
+        <p class="eyebrow">The Menu</p>
+        <h2 class="display h2" id="menuTitle"><span class="line"><span>Find your perfect blend</span></span></h2>
+      </div>
+      <p class="menu__note">Pulled to order from our house roast, served hot or over ice. <span class="tag">Sample prices</span></p>
+    </div>
+    <div class="menu__tabs" role="tablist" aria-label="Filter menu">
+      <button role="tab" aria-selected="true" data-filter="all">All</button>
+      <button role="tab" aria-selected="false" data-filter="espresso">Espresso Bar</button>
+      <button role="tab" aria-selected="false" data-filter="milk">Milk &amp; Sweet</button>
+      <button role="tab" aria-selected="false" data-filter="cold">Cold</button>
+      <button role="tab" aria-selected="false" data-filter="house">House</button>
+    </div>
+    <!-- REPLACE: menu items and prices live in js/main.js → MENU array -->
+    <div class="menu__grid" id="menuGrid"></div>
+  </div>
+</section>
+
+<!-- ============ 5 · YOUR SPACE ============ -->
+<section class="space" id="space" aria-labelledby="spaceTitle">
+  <div class="space__pin">
+    <figure class="space__reveal" id="spaceReveal">
+      <img src="assets/cafe-interior.webp" alt="Inside U2 Cafe: walnut slat walls, warm cove lighting, sage-green chairs and a glowing coffee bar" loading="lazy" decoding="async" width="1061" height="594">
+      <figcaption class="space__caption wrap">
+        <p class="eyebrow">The Space</p>
+        <h2 class="display h2" id="spaceTitle">Your space.<br>Your moment.</h2>
+        <p>Walnut, warm light and a seat that’s been waiting for you.</p>
+      </figcaption>
+    </figure>
+  </div>
+  <div class="wrap gallery">
+    <figure class="g g--tall" data-speed="-60"><img src="assets/cafe-interior.webp" alt="The long banquette lit by pendant globes" loading="lazy" style="object-position:22% 50%"></figure>
+    <figure class="g" data-speed="40"><video muted playsinline loop autoplay preload="none" data-src="assets/hero-espresso-loop.mp4" poster="assets/hero-poster.webp" aria-label="Espresso pouring into a white cup"></video></figure>
+    <figure class="g g--quote" data-speed="-20"><blockquote class="display">“Two cups, one table, no rush.”</blockquote><figcaption class="mono">The U2 house rule</figcaption></figure>
+    <figure class="g" data-speed="70"><img src="assets/pour-over.webp" alt="Coffee poured from a copper jug" loading="lazy"></figure>
+    <figure class="g g--wide" data-speed="-30"><img src="assets/cafe-interior.webp" alt="The coffee bar with pastry case and shelves of plants" loading="lazy" style="object-position:72% 55%"></figure>
+    <figure class="g" data-speed="30"><img src="assets/espresso-shot.webp" alt="Close-up of a fresh espresso shot" loading="lazy"></figure>
+  </div>
+</section>
+
+<!-- ============ 6 · SIGNATURE SPECIALS ============ -->
+<section class="specials" id="specials" aria-labelledby="specialsTitle">
+  <div class="wrap">
+    <p class="eyebrow">House Signatures</p>
+    <h2 class="display h2" id="specialsTitle"><span class="line"><span>Made with passion</span></span></h2>
+  </div>
+  <!-- REPLACE: signature drinks, photos and prices -->
+  <div class="wrap specials__list">
+    <article class="special">
+      <div class="special__img"><img src="assets/espresso-shot.webp" alt="Espresso for the U2 Duo" loading="lazy"></div>
+      <div class="special__copy">
+        <p class="mono special__n">Signature 01</p>
+        <h3 class="display h3">The U2 Duo</h3>
+        <p>Two cortados on one walnut board, pulled from a single double shot and meant to be shared. It’s the drink we named the café after.</p>
+        <p class="special__price mono">₹380 <small>for two</small></p>
+      </div>
+    </article>
+    <article class="special special--flip">
+      <div class="special__img"><img src="assets/pour-over.webp" alt="Saffron Honey Latte being poured" loading="lazy"></div>
+      <div class="special__copy">
+        <p class="mono special__n">Signature 02</p>
+        <h3 class="display h3">Saffron Honey Latte</h3>
+        <p>Kashmiri saffron steeped in warm milk, wild forest honey and a ristretto shot. Our nod to slow Chennai mornings.</p>
+        <p class="special__price mono">₹290</p>
+      </div>
+    </article>
+    <article class="special">
+      <div class="special__img"><img src="assets/cafe-interior.webp" alt="The bar where the Filter Kaapi Tonic is made" loading="lazy" style="object-position:68% 50%"></div>
+      <div class="special__copy">
+        <p class="mono special__n">Signature 03</p>
+        <h3 class="display h3">Filter Kaapi Tonic</h3>
+        <p>South Indian filter decoction poured over tonic, ice and an orange twist. Bitter, bright and a little fizzy.</p>
+        <p class="special__price mono">₹270</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ============ 7 · REVIEWS ============ -->
+<section class="reviews" aria-labelledby="reviewsTitle">
+  <div class="wrap">
+    <p class="eyebrow">Guests</p>
+    <h2 class="display h2" id="reviewsTitle"><span class="line"><span>Love in every sip</span></span></h2>
+    <p class="reviews__note"><span class="tag tag--dark">Sample reviews</span> These will be replaced with real Google reviews before launch.</p>
+  </div>
+  <!-- REPLACE: real reviews only — do not publish invented reviews -->
+  <div class="marquee" id="marquee"><div class="marquee__track" id="marqueeTrack"></div></div>
+</section>
+
+<!-- ============ 8 · VISIT & RESERVE (light) ============ -->
+<section class="visit light" id="visit" aria-labelledby="visitTitle">
+  <div class="wrap">
+    <p class="eyebrow">Visit &amp; Reserve</p>
+    <h2 class="display h2" id="visitTitle"><span class="line"><span>Your next coffee moment</span></span><span class="line"><span>starts here</span></span></h2>
+    <div class="visit__grid">
+      <div class="visit__info">
+        <div class="map-card">
+          <img src="assets/cafe-interior.webp" alt="" aria-hidden="true">
+          <div class="map-card__pin"><span></span></div>
+          <!-- REPLACE: on your live site you can swap this card for a Google Maps <iframe> embed -->
+          <a class="map-card__link" href="https://maps.google.com/?q=U2+Cafe+Chennai" target="_blank" rel="noopener">Open in Google Maps ↗</a>
+        </div>
+        <dl class="info-list">
+          <div><dt class="mono">Address</dt><dd>U2 Cafe, [Street address], Chennai, Tamil Nadu <span class="tag">Replace</span></dd></div>
+          <div><dt class="mono">Phone</dt><dd><span class="selectable">+91 98XXX XXXXX</span> <span class="tag">Replace</span></dd></div>
+          <div>
+            <dt class="mono">Hours</dt>
+            <dd>
+              <table class="hours"><tbody>
+                <tr><td>Mon – Fri</td><td class="mono">8:00 AM – 10:00 PM</td></tr>
+                <tr><td>Sat – Sun</td><td class="mono">9:00 AM – 11:00 PM</td></tr>
+              </tbody></table>
+            </dd>
+          </div>
+        </dl>
+        <a class="btn btn--sage magnetic" href="https://wa.me/91XXXXXXXXXX" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3z"/></svg>
+          Chat on WhatsApp
+        </a>
+      </div>
+
+      <form class="reserve" id="reserveForm" novalidate>
+        <h3 class="display h3">Reserve a table</h3>
+        <div class="field-row">
+          <div class="field"><label for="r-name">Name</label><input id="r-name" name="name" autocomplete="name" required><p class="err" data-for="r-name"></p></div>
+          <div class="field"><label for="r-phone">Phone</label><input id="r-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required><p class="err" data-for="r-phone"></p></div>
+        </div>
+        <div class="field"><label for="r-email">Email</label><input id="r-email" name="email" type="email" autocomplete="email" required><p class="err" data-for="r-email"></p></div>
+        <div class="field-row field-row--3">
+          <div class="field"><label for="r-date">Date</label><input id="r-date" name="date" type="date" required><p class="err" data-for="r-date"></p></div>
+          <div class="field"><label for="r-time">Time</label>
+            <select id="r-time" name="time" required>
+              <option value="">Choose</option>
+              <option>08:00</option><option>09:00</option><option>10:00</option><option>11:00</option><option>12:00</option><option>13:00</option><option>14:00</option><option>15:00</option><option>16:00</option><option>17:00</option><option>18:00</option><option>19:00</option><option>20:00</option><option>21:00</option>
+            </select><p class="err" data-for="r-time"></p></div>
+          <div class="field"><label for="r-guests">Guests</label>
+            <select id="r-guests" name="guests"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select></div>
+        </div>
+        <div class="field"><label for="r-note">Note <small>(optional)</small></label><textarea id="r-note" name="note" rows="2" placeholder="Window seat, birthday, high chair…"></textarea></div>
+        <button class="btn btn--copper btn--block" type="submit" id="reserveSubmit">Request reservation</button>
+        <p class="form-status" id="reserveStatus" role="status" aria-live="polite"></p>
+
+        <div class="reserve__done" id="reserveDone" hidden>
+          <svg viewBox="0 0 120 120" class="done-cup" aria-hidden="true">
+            <defs><clipPath id="cupClip"><path d="M24 40h62l-6 52a10 10 0 0 1-10 9H40a10 10 0 0 1-10-9z"/></clipPath></defs>
+            <path d="M24 40h62l-6 52a10 10 0 0 1-10 9H40a10 10 0 0 1-10-9z" fill="none" stroke="currentColor" stroke-width="3"/>
+            <path d="M86 52h6a10 10 0 0 1 0 20h-9" fill="none" stroke="currentColor" stroke-width="3"/>
+            <rect x="20" y="104" width="70" height="0" fill="#C07A3E" clip-path="url(#cupClip)" class="done-fill"/>
+          </svg>
+          <h3 class="display h3" id="doneTitle">See you soon.</h3>
+          <p id="doneText">We’ve received your request and will confirm by phone.</p>
+          <button type="button" class="btn btn--ghost-dark" id="reserveAgain">Make another booking</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 9 · FINAL CTA ============ -->
+<section class="final" id="final" aria-labelledby="finalTitle">
+  <img src="assets/pour-over.webp" alt="" aria-hidden="true" class="final__bg" loading="lazy">
+  <div class="final__shade"></div>
+  <div class="wrap final__inner">
+    <h2 class="display final__title" id="finalTitle">
+      <span class="line"><span>Good coffee.</span></span>
+      <span class="line"><span>Good company.</span></span>
+      <span class="line"><span><em>You, too.</em></span></span>
+    </h2>
+    <a href="#visit" class="btn btn--copper btn--lg magnetic">Visit U2 Cafe</a>
+  </div>
+</section>
+</main>
+
+<!-- ============ 10 · FOOTER ============ -->
+<footer class="footer">
+  <div class="wrap footer__grid">
+    <div class="footer__brand">
+      <svg viewBox="0 0 120 80" class="logo-svg footer__logo" aria-label="U2 Cafe"><use href="#u2-mark"/></svg>
+      <p>Specialty coffee, slow pours and a table for two in Chennai.</p>
+    </div>
+    <nav class="footer__col" aria-label="Footer">
+      <h4 class="mono">Explore</h4>
+      <a href="#menu">Menu</a><a href="#journey">About</a><a href="#visit">Reserve</a><a href="#visit">Contact</a>
+    </nav>
+    <div class="footer__col">
+      <h4 class="mono">Follow</h4>
+      <!-- REPLACE: social profile URLs -->
+      <a href="https://instagram.com/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://facebook.com/" target="_blank" rel="noopener">Facebook</a>
+      <a href="https://youtube.com/" target="_blank" rel="noopener">YouTube</a>
+    </div>
+    <form class="footer__news" id="newsForm" novalidate>
+      <h4 class="mono">The Weekly Pour</h4>
+      <p>New roasts, events and one good coffee tip a week.</p>
+      <div class="news-row">
+        <label for="n-email" class="sr-only">Email address</label>
+        <input id="n-email" name="email" type="email" placeholder="you@email.com" autocomplete="email" required>
+        <button class="btn btn--copper btn--sm" type="submit">Subscribe</button>
+      </div>
+      <p class="form-status" id="newsStatus" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+  <div class="wrap footer__base">
+    <p>© 2026 U2 Cafe. Crafted by Ascend Limitlessly.</p>
+    <a href="#top" class="totop" aria-label="Back to top"><svg viewBox="0 0 40 56" width="14" height="20"><use href="#bean"/></svg> Top</a>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="js/api.js"></script>
+<script src="js/main.js"></script>
+
+</body>
+</html>
